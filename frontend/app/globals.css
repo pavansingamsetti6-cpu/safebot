@@ -1,0 +1,55 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; background: #0b1020; color: #e5e7eb; }
+.app-root, html, body { height: 100%; }
+.app { display: flex; height: 100%; width: 100%; }
+.sidebar { width: 300px; border-right: 1px solid #1f2937; background: #0b1225; padding: 12px; overflow-y: auto; transition: width .2s ease, padding .2s ease, border-color .2s ease; }
+.sidebar.collapsed { width: 0; padding: 0; border-right-color: transparent; }
+.sidebar .title { font-weight: 600; margin-bottom: 8px; }
+.sidebar .list { display: flex; flex-direction: column; gap: 6px; }
+.sidebar .item { padding: 8px 10px; border: 1px solid #1f2937; border-radius: 8px; cursor: pointer; background: #0f172a; }
+.sidebar .item:hover { background: #111b32; }
+.sidebar .new { width: 100%; margin-bottom: 10px; }
+.sidebar .item { position: relative; }
+.sidebar .item .kebab { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 6px; border: 1px solid transparent; color: #9ca3af; opacity: 0; transition: opacity .15s ease; }
+.sidebar .item:hover .kebab { opacity: 1; }
+.sidebar .item .kebab:hover { background: #0b1225; border-color: #334155; color: #e5e7eb; }
+.sidebar .item .menu { position: absolute; right: 6px; top: 36px; background: #0f172a; border: 1px solid #1f2937; border-radius: 10px; padding: 6px; box-shadow: 0 6px 18px rgba(0,0,0,0.35); min-width: 160px; z-index: 20; }
+.sidebar .item .menu .menu-item { padding: 8px 10px; border-radius: 8px; color: #e5e7eb; }
+.sidebar .item .menu .menu-item:hover { background: #111b32; }
+.sidebar .item .menu .menu-item.danger { color: #fca5a5; }
+.sidebar .item .menu .menu-item.danger:hover { background: #7f1d1d; color: #fff; }
+.sidebar .item .menu .menu-divider { height: 1px; background: #1f2937; margin: 4px 0; }
+.main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.main-inner { flex: 1; display: flex; padding: 16px; min-height: 0; }
+.container { max-width: 960px; margin: 0 auto; padding: 24px; }
+.card { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 16px; }
+.input { width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid #374151; background: #0f172a; color: #e5e7eb; }
+.button { background: #2563eb; color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; }
+.toggle-fab { position: fixed; top: 14px; padding: 8px 10px; background: #0f172a; color: #e5e7eb; border: 1px solid #1f2937; border-radius: 8px; z-index: 50; box-shadow: 0 6px 18px rgba(0,0,0,.35); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.toggle-fab:hover { background: #111b32; }
+.row { display: flex; gap: 12px; align-items: center; }
+.chat { display: flex; flex-direction: column; gap: 12px; height: 100%; min-height: 0; }
+.chat-list { padding-top: 8px; gap: 16px; height: 100%; min-height: 0; }
+.chat.chat-list { height: 100%; }
+.messages { display: flex; flex-direction: column; gap: 16px; overflow-y: auto; flex: 1; min-height: 0; padding-right: 6px; padding-top: 48px; }
+.messages.empty { align-items: center; justify-content: center; }
+.messages.empty .msg { width: 100%; max-width: 720px; }
+.sidebar.collapsed + .main .messages { padding-left: 48px; }
+.msg { display: flex; flex-direction: column; gap: 6px; }
+.bubble { padding: 12px 14px; border-radius: 14px; line-height: 1.55; white-space: pre-wrap; }
+.bubble.user { background: #1d4ed8; color: #ffffff; border: 1px solid #1e40af; }
+.bubble.bot { background: #0f172a; color: #e5e7eb; border: 1px solid #1f2937; }
+.bubble .code-card { margin: 8px 0; background: #0b0f1a; border: 1px solid #1f2937; border-radius: 10px; overflow: hidden; }
+.bubble .code-card .code-header { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid #1f2937; color: #9ca3af; font-size: 12px; background: #0c1324; }
+.bubble .code-card .code-header .lang { opacity: 0.9; }
+.bubble .code-card .code-header .copy { background: transparent; color: #9ca3af; border: 1px solid #334155; padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+.bubble .code-card .code-header .copy:hover { background: #111827; color: #e5e7eb; }
+.bubble .code-card pre { margin: 0; padding: 12px; background: transparent; color: #e5e7eb; overflow: auto; white-space: pre; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 13px; line-height: 1.6; }
+.msg.user { align-items: flex-end; }
+.msg.bot { align-items: flex-start; }
+.stars { display: inline-flex; gap: 6px; cursor: pointer; }
+.small { color: #9ca3af; font-size: 12px; }
+.regen .bubble.bot { position: relative; }
+.regen .bubble.bot::after { content: "Regenerating..."; position: absolute; bottom: -20px; left: 8px; font-size: 12px; color: #93c5fd; opacity: 0.9; }
+.regen .bubble.bot { animation: pulseGlow 1s ease-in-out infinite alternate; }
+@keyframes pulseGlow { from { box-shadow: 0 0 0px 0 rgba(37, 99, 235, 0.0); } to { box-shadow: 0 0 14px 2px rgba(37, 99, 235, 0.35); } }

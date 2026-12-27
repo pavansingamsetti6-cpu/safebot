@@ -1,0 +1,35 @@
+chatbot/
+│
+├── backend/                       # Server & API logic
+│   ├── api/                       # All API endpoints
+│   │   ├── chat_routes.py         # /chat endpoint
+│   │   ├── feedback_routes.py     # /feedback endpoint
+│   │   ├── regenerate_routes.py   # /regenerate endpoint
+│   │   └── analytics_routes.py    # /analytics endpoint (ratings, accuracy, trends)
+│   │
+│   ├── services/                  # Business logic
+│   │   ├── model_service.py       # Calls remote LLM API
+│   │   ├── db_service.py          # CRUD for responses, ratings, feedback
+│   │   ├── semantic_service.py    # Embeddings & semantic search for rephrased questions
+│   │   ├── accuracy_service.py    # Compare bot answers with internet sources
+│   │   ├── feedback_service.py    # Handle feedback storage & processing
+│   │   └── safety_service.py      # NEW: pre/post LLM safety checks
+│   │
+│   └── config.py                  # API keys, DB paths, thresholds, safety rules
+│
+├── frontend/                       # UI / Client
+│   ├── ChatWindow/                # Displays conversation messages
+│   ├── StarRating/                # Mini 1–5 stars under each response
+│   ├── AccuracyIndicator/         # Shows similarity % vs web sources
+│   └── AnalyticsDashboard/        # Charts: ratings, feedback trends, accuracy
+│
+├── database/                       # Persistent storage
+│   ├── responses.db               # Questions, answers, ratings, feedback
+│   └── embeddings.db              # Question embeddings for semantic search
+│
+├── docs/                           # Documentation & PRD
+│   ├── PRD.pdf                     # Product requirements document
+│   └── workflow_diagrams/          # Diagrams showing flow & features
+│
+├── requirements.txt                # Backend Python dependencies
+└── package.json                     # Frontend dependencies
